@@ -5,9 +5,10 @@ These python classes map directly to PostgreSQL database tables
 """
 
 # SLQAlchemy coln/data types 
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Enum
 from sqlalchemy.orm import relationship
 
+from .enums import TaskPriority, TaskStatus
 
 from datetime import datetime, timezone
 
@@ -83,8 +84,8 @@ class Task(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, index=True)
     description = Column(String)
-    status = Column(String)
-    priority = Column(String)
+    status = Column(Enum(TaskStatus), default=TaskStatus.TODO)
+    priority = Column(Enum(TaskPriority), default=TaskPriority.NONE)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     project_id = Column(

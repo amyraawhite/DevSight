@@ -59,8 +59,8 @@ def test_create_task_success(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -77,8 +77,8 @@ def test_duplicate_task(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -93,8 +93,8 @@ def test_duplicate_task(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -111,8 +111,8 @@ def test_get_tasks(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -144,8 +144,8 @@ def test_get_task_by_id(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -174,8 +174,8 @@ def test_patch_task(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -218,8 +218,8 @@ def test_delete_task(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -270,8 +270,8 @@ def test_task_ownership(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -298,8 +298,8 @@ def test_task_no_jwt(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
     )
 
@@ -352,8 +352,8 @@ def test_patch_task_no_jwt(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -380,8 +380,8 @@ def test_delete_task_no_jwt(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -428,8 +428,8 @@ def test_patch_task_no_ownership(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -482,8 +482,8 @@ def test_delete_task_no_ownership(client):
         json={
             "title" : "Task Title",
             "description" : "Some Description",
-            "priority" : "None",
-            "status" : "None"
+            "priority" : "none",
+            "status" : "todo"
         },
         headers={
             "Authorization" : f"Bearer {token}"
@@ -501,3 +501,39 @@ def test_delete_task_no_ownership(client):
     )
 
     assert response.status_code == 404 
+
+def test_invalid_task_status(client):
+    token, project_id = get_auth_token(client)
+
+    response = client.post(
+        f"/projects/{project_id}/tasks",
+        json={
+            "title": "Task",
+            "description": "Description",
+            "priority": "medium",
+            "status": "banana"
+        },
+        headers={
+            "Authorization": f"Bearer {token}"
+        }
+    )
+
+    assert response.status_code == 422
+
+def test_invalid_task_priority(client):
+    token, project_id = get_auth_token(client)
+
+    response = client.post(
+        f"/projects/{project_id}/tasks",
+        json={
+            "title": "Task",
+            "description": "Description",
+            "priority": "super-important",
+            "status": "todo"
+        },
+        headers={
+            "Authorization": f"Bearer {token}"
+        }
+    )
+
+    assert response.status_code == 422

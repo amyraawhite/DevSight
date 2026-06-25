@@ -1,5 +1,7 @@
 from pydantic import BaseModel, EmailStr
 from datetime import datetime
+
+from .enums import TaskPriority, TaskStatus
 # =========================
 # User Registration Schema
 # =========================
@@ -55,15 +57,15 @@ class ProjectUpdate(BaseModel):
 class TaskCreate(BaseModel): 
     title : str
     description : str
-    status : str
-    priority : str
+    status : TaskStatus
+    priority : TaskPriority
 
 class TaskResponse(BaseModel): 
     id : int
     title : str
     description : str
-    status : str
-    priority : str
+    status : TaskStatus
+    priority : TaskPriority
     created_at : datetime
     project_id : int
 
@@ -75,8 +77,8 @@ class TaskResponse(BaseModel):
 class TaskUpdate(BaseModel): 
     title : str | None = None
     description : str | None = None
-    status : str | None = None
-    priority : str  | None = None
+    status : TaskStatus | None = None
+    priority : TaskPriority  | None = None
 
 # =========================
 # User Token Schema
